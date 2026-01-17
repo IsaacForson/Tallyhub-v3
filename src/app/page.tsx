@@ -105,8 +105,8 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen">
       <nav className="navbar bg-base-100/80 backdrop-blur-lg sticky top-0 z-50 border-b border-base-300">
-        <div className="container mx-auto px-4">
-          <div className="flex-1">
+        <div className="container mx-auto px-4 flex items-center justify-between w-full">
+          <div className="flex items-center">
             <Link href="/" className="flex items-center gap-2">
               <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
                 <SparklesIcon className="w-6 h-6 text-primary-content" />
@@ -114,7 +114,7 @@ export default async function HomePage() {
               <span className="text-xl font-bold">TallyHub</span>
             </Link>
           </div>
-          <div className="flex-none gap-2">
+          <div className="flex items-center gap-2">
             <ul className="menu menu-horizontal px-1 hidden md:flex">
               <li><a href="#features">Features</a></li>
               <li><a href="#pricing">Pricing</a></li>
