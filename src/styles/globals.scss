@@ -1,0 +1,484 @@
+// TallyHub v3.0 - Global Styles
+// Modern Inventory & Business Management Platform
+
+@use "tailwindcss";
+
+// Import DaisyUI with all 32 themes
+@plugin "daisyui" {
+  themes: all;
+}
+
+// ============================================
+// CSS Variables & Custom Properties
+// ============================================
+:root {
+  // Custom spacing
+  --tallyhub-sidebar-width: 280px;
+  --tallyhub-sidebar-collapsed-width: 80px;
+  --tallyhub-header-height: 64px;
+  --tallyhub-footer-height: 48px;
+  
+  // Transitions
+  --tallyhub-transition-fast: 150ms ease;
+  --tallyhub-transition-normal: 250ms ease;
+  --tallyhub-transition-slow: 350ms ease;
+  
+  // Shadows
+  --tallyhub-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tallyhub-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --tallyhub-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --tallyhub-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  
+  // Border radius
+  --tallyhub-radius-sm: 0.375rem;
+  --tallyhub-radius-md: 0.5rem;
+  --tallyhub-radius-lg: 0.75rem;
+  --tallyhub-radius-xl: 1rem;
+  --tallyhub-radius-full: 9999px;
+}
+
+// ============================================
+// Base Styles
+// ============================================
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ============================================
+// Typography
+// ============================================
+.heading-1 {
+  @apply text-4xl font-bold tracking-tight;
+}
+
+.heading-2 {
+  @apply text-3xl font-semibold tracking-tight;
+}
+
+.heading-3 {
+  @apply text-2xl font-semibold;
+}
+
+.heading-4 {
+  @apply text-xl font-medium;
+}
+
+.heading-5 {
+  @apply text-lg font-medium;
+}
+
+.body-large {
+  @apply text-lg;
+}
+
+.body-normal {
+  @apply text-base;
+}
+
+.body-small {
+  @apply text-sm;
+}
+
+.caption {
+  @apply text-xs text-base-content/70;
+}
+
+// ============================================
+// Layout Utilities
+// ============================================
+.page-container {
+  @apply min-h-screen bg-base-100;
+}
+
+.content-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-12 md:py-16 lg:py-20;
+}
+
+// ============================================
+// Card Variants
+// ============================================
+.card-elevated {
+  @apply card bg-base-100 shadow-lg hover:shadow-xl transition-shadow duration-300;
+}
+
+.card-bordered {
+  @apply card bg-base-100 border border-base-300;
+}
+
+.card-glass {
+  @apply card glass;
+}
+
+// ============================================
+// Button Extensions
+// ============================================
+.btn-icon {
+  @apply btn btn-square btn-ghost;
+}
+
+.btn-icon-sm {
+  @apply btn btn-square btn-ghost btn-sm;
+}
+
+.btn-icon-lg {
+  @apply btn btn-square btn-ghost btn-lg;
+}
+
+// ============================================
+// Form Enhancements
+// ============================================
+.form-group {
+  @apply space-y-2;
+}
+
+.form-label {
+  @apply label;
+  
+  .label-text {
+    @apply font-medium;
+  }
+}
+
+.form-hint {
+  @apply text-xs text-base-content/60 mt-1;
+}
+
+.form-error {
+  @apply text-xs text-error mt-1;
+}
+
+// ============================================
+// Table Enhancements
+// ============================================
+.table-container {
+  @apply overflow-x-auto rounded-lg border border-base-300;
+}
+
+.table-hover {
+  tr:hover {
+    @apply bg-base-200/50;
+  }
+}
+
+// ============================================
+// Loading States
+// ============================================
+.skeleton-text {
+  @apply skeleton h-4 w-full;
+}
+
+.skeleton-title {
+  @apply skeleton h-6 w-3/4;
+}
+
+.skeleton-avatar {
+  @apply skeleton h-12 w-12 rounded-full;
+}
+
+.skeleton-card {
+  @apply skeleton h-48 w-full rounded-lg;
+}
+
+// ============================================
+// Status Indicators
+// ============================================
+.status-dot {
+  @apply w-2 h-2 rounded-full;
+  
+  &.status-success {
+    @apply bg-success;
+  }
+  
+  &.status-warning {
+    @apply bg-warning;
+  }
+  
+  &.status-error {
+    @apply bg-error;
+  }
+  
+  &.status-info {
+    @apply bg-info;
+  }
+  
+  &.status-neutral {
+    @apply bg-base-content/30;
+  }
+}
+
+.status-badge {
+  @apply badge badge-sm;
+  
+  &.status-active {
+    @apply badge-success;
+  }
+  
+  &.status-pending {
+    @apply badge-warning;
+  }
+  
+  &.status-inactive {
+    @apply badge-error;
+  }
+}
+
+// ============================================
+// Navigation
+// ============================================
+.nav-link {
+  @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-colors duration-200;
+  @apply text-base-content/70 hover:text-base-content hover:bg-base-200;
+  
+  &.active {
+    @apply bg-primary/10 text-primary font-medium;
+  }
+}
+
+.nav-link-icon {
+  @apply w-5 h-5 flex-shrink-0;
+}
+
+// ============================================
+// Sidebar
+// ============================================
+.sidebar {
+  @apply fixed left-0 top-0 h-full bg-base-200 z-40;
+  width: var(--tallyhub-sidebar-width);
+  transition: width var(--tallyhub-transition-normal);
+  
+  &.collapsed {
+    width: var(--tallyhub-sidebar-collapsed-width);
+  }
+}
+
+.sidebar-content {
+  @apply h-full flex flex-col;
+}
+
+.sidebar-header {
+  @apply h-16 flex items-center px-6 border-b border-base-300;
+}
+
+.sidebar-nav {
+  @apply flex-1 overflow-y-auto py-4 px-3;
+}
+
+.sidebar-footer {
+  @apply p-4 border-t border-base-300;
+}
+
+// ============================================
+// Header
+// ============================================
+.header {
+  @apply sticky top-0 z-30 bg-base-100 border-b border-base-300;
+  height: var(--tallyhub-header-height);
+}
+
+.header-content {
+  @apply h-full flex items-center justify-between px-6;
+}
+
+// ============================================
+// Dashboard Grid
+// ============================================
+.dashboard-grid {
+  @apply grid gap-6;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.stat-card {
+  @apply card bg-base-100 shadow-sm border border-base-300;
+}
+
+.stat-card-content {
+  @apply card-body p-5;
+}
+
+// ============================================
+// POS Specific Styles
+// ============================================
+.pos-layout {
+  @apply h-screen flex overflow-hidden;
+}
+
+.pos-main {
+  @apply flex-1 flex flex-col overflow-hidden;
+}
+
+.pos-products {
+  @apply flex-1 overflow-y-auto p-4;
+}
+
+.pos-cart {
+  @apply w-96 bg-base-200 border-l border-base-300 flex flex-col;
+}
+
+.pos-cart-items {
+  @apply flex-1 overflow-y-auto p-4;
+}
+
+.pos-cart-footer {
+  @apply p-4 border-t border-base-300 space-y-4;
+}
+
+.product-grid {
+  @apply grid gap-4;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.product-card {
+  @apply card bg-base-100 cursor-pointer transition-all duration-200;
+  @apply hover:shadow-md hover:scale-[1.02] active:scale-[0.98];
+}
+
+// ============================================
+// Animations
+// ============================================
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--tallyhub-transition-normal) ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--tallyhub-transition-normal) ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight var(--tallyhub-transition-normal) ease-out;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+// ============================================
+// Print Styles
+// ============================================
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  body {
+    font-size: 12pt;
+  }
+  
+  .receipt {
+    width: 80mm;
+    padding: 10mm;
+  }
+}
+
+// ============================================
+// Responsive Utilities
+// ============================================
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    @apply bg-base-200 rounded-full;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    @apply bg-base-content/20 rounded-full;
+    
+    &:hover {
+      @apply bg-base-content/30;
+    }
+  }
+}
+
+// ============================================
+// Focus & Accessibility
+// ============================================
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-base-100;
+}
+
+.sr-only {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+  clip: rect(0, 0, 0, 0);
+}
+
+// ============================================
+// Responsive breakpoint helpers
+// ============================================
+.mobile-only {
+  @apply block md:hidden;
+}
+
+.desktop-only {
+  @apply hidden md:block;
+}
+
+.tablet-up {
+  @apply hidden sm:block;
+}
