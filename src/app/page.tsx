@@ -120,7 +120,7 @@ export default async function HomePage() {
               <li><a href="#pricing">Pricing</a></li>
               <li><a href="#themes">Themes</a></li>
             </ul>
-            <QuickThemeToggle currentTheme={currentTheme} />
+            {/* <QuickThemeToggle currentTheme={currentTheme} /> */}
             <ThemeSwitcher currentTheme={currentTheme} />
             <Link href="/login" className="btn btn-ghost">
               Sign in
