@@ -5,6 +5,7 @@ import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { defaultTheme } from '@/lib/themes';
+import { SuppressHydrationWarning } from '@/components/SuppressHydrationWarning';
 import '@/styles/globals.scss';
 
 // Primary font
@@ -60,10 +61,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
   },
-  manifest: '/site.webmanifest',
 };
 
 export const viewport: Viewport = {
@@ -89,8 +87,9 @@ export default async function RootLayout({
   const theme = await getTheme();
 
   return (
-    <html lang="en" data-theme={theme} className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-base-100 font-sans antialiased">
+    <html lang="en" data-theme={theme} className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen bg-base-100 font-sans antialiased" suppressHydrationWarning>
+        <SuppressHydrationWarning />
         {children}
       </body>
     </html>
