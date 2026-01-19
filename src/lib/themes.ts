@@ -49,7 +49,7 @@ export const themes: Theme[] = [
 export const lightThemes = themes.filter(t => t.type === 'light');
 export const darkThemes = themes.filter(t => t.type === 'dark');
 
-export const defaultTheme = 'corporate';
+export const defaultTheme = 'winter';
 
 // Theme categories for the theme picker
 export const themeCategories = {

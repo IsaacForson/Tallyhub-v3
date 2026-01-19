@@ -186,7 +186,7 @@ interface AppState {
 }
 
 const defaultSettings: AppSettings = {
-  theme: 'corporate',
+  theme: 'winter',
   sidebarCollapsed: false,
   compactMode: false,
   language: 'en',

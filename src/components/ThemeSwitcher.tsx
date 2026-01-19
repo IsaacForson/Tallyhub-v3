@@ -16,7 +16,7 @@ interface ThemeSwitcherProps {
 }
 
 export function ThemeSwitcher({ 
-  currentTheme = 'corporate', 
+  currentTheme = 'winter', 
   variant = 'dropdown',
   showLabels = true 
 }: ThemeSwitcherProps) {
@@ -228,8 +228,8 @@ function ThemeListItem({ theme, isActive }: { theme: Theme; isActive: boolean })
 
 // Quick theme toggle (light/dark)
 export function QuickThemeToggle({ 
-  currentTheme = 'corporate',
-  lightTheme = 'corporate',
+  currentTheme = 'winter',
+  lightTheme = 'winter',
   darkTheme = 'business'
 }: { 
   currentTheme?: string;
